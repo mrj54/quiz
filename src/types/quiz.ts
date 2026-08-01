@@ -1,10 +1,7 @@
-export type QuizMode = "baca" | "tulis";
-
-export type QuestionType = "baca" | "tulis";
+export type QuizMode = "hijaiyah" | "tajwid" | "tahsin";
 
 export interface Question {
   id: number;
-  type: QuestionType;
   prompt: string;
   arabic?: string;
   options: string[];
@@ -12,13 +9,58 @@ export interface Question {
   explanation?: string;
 }
 
-export interface QuizState {
-  mode: QuizMode;
-  currentIndex: number;
+export interface Team {
+  id: "A" | "B";
+  name: string;
+  members: string[];
   score: number;
-  lives: number;
-  answered: boolean;
-  selectedIndex: number | null;
-  isCorrect: boolean | null;
-  finished: boolean;
 }
+
+export interface AnswerRecord {
+  questionNumber: number; // 1-indexed position in the team's sequence
+  member: string; // member who answered (rotation order)
+  correct: boolean;
+}
+
+export interface TeamPlayResult {
+  members: string[];
+  score: number;
+  records: AnswerRecord[];
+}
+
+export interface LeaderboardEntry {
+  member: string;
+  team: "A" | "B";
+  correct: number;
+  total: number;
+}
+
+export interface ModeInfo {
+  id: QuizMode;
+  label: string;
+  icon: string;
+  description: string;
+}
+
+export const MODES: ModeInfo[] = [
+  {
+    id: "hijaiyah",
+    label: "Huruf Hijaiyah",
+    icon: "ا",
+    description: "Kenali dan bedakan huruf-huruf hijaiyah.",
+  },
+  {
+    id: "tajwid",
+    label: "Tajwid",
+    icon: "ۣ",
+    description: "Hukum bacaan: nun mati, mad, idgham, dan lainnya.",
+  },
+  {
+    id: "tahsin",
+    label: "Tahsin",
+    icon: "ﷺ",
+    description: "Makhraj dan penyempurnaan bacaan Al-Quran.",
+  },
+];
+
+export const QUESTIONS_PER_TEAM = 20;
