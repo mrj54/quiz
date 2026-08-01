@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --grid-color: #e8e8e8;
+  --pixel-yellow: #ffd700;
+  --pixel-red: #ff6b6b;
+  --pixel-pink: #f8c8dc;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-pixel: var(--font-press-start);
+  --font-arabic: var(--font-amiri);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.grid-background {
+  background-color: #fff;
+  background-image:
+    linear-gradient(var(--grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.pixel-title {
+  font-family: var(--font-press-start), monospace;
+  color: var(--pixel-yellow);
+  text-shadow:
+    3px 0 0 #000,
+    -3px 0 0 #000,
+    0 3px 0 #000,
+    0 -3px 0 #000,
+    3px 3px 0 #000,
+    -3px -3px 0 #000,
+    3px -3px 0 #000,
+    -3px 3px 0 #000,
+    4px 4px 0 rgba(0, 0, 0, 0.3);
+  letter-spacing: 2px;
+}
+
+.pixel-art {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.game-panel {
+  background: #fff;
+  border: 4px solid #000;
+  border-radius: 12px;
+  box-shadow: 6px 6px 0 #000;
+}
+
+.quiz-option {
+  padding: 1rem 1.25rem;
+  font-size: 1rem;
+  font-weight: bold;
+  text-align: center;
+  background: #fff;
+  border: 3px solid #000;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: 3px 3px 0 #000;
+}
+
+.quiz-option:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 #000;
+  background: #fff9e6;
+}
+
+.quiz-option:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #000;
+}
+
+.quiz-option:disabled {
+  cursor: default;
+}
+
+.quiz-option-selected {
+  background: #ffd93d;
+}
+
+.quiz-option-correct {
+  background: #6bcb77;
+  color: #fff;
+}
+
+.quiz-option-wrong {
+  background: #ff6b6b;
+  color: #fff;
+}
+
+.arabic-display {
+  font-family: var(--font-amiri), "Traditional Arabic", serif;
+  font-size: 3.5rem;
+  line-height: 1.6;
+  text-align: center;
+  direction: rtl;
+  padding: 1.5rem;
+  background: #f9f9f9;
+  border: 3px dashed #ccc;
+  border-radius: 8px;
+}
+
+.font-arabic {
+  font-family: var(--font-amiri), "Traditional Arabic", serif;
+}
+
+.mode-card {
+  background: #fff;
+  border: 4px solid #000;
+  border-radius: 12px;
+  box-shadow: 6px 6px 0 #000;
+  padding: 2rem;
+  text-align: center;
+  transition: transform 0.15s ease;
+  cursor: pointer;
+}
+
+.mode-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 #000;
+}
+
+.mode-card:active {
+  transform: translate(2px, 2px);
+  box-shadow: 3px 3px 0 #000;
+}
+
+.mode-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
