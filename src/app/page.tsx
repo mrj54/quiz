@@ -1,30 +1,29 @@
-import Hearts from "@/components/Hearts";
 import GameButton from "@/components/GameButton";
 import PixelTitle from "@/components/PixelTitle";
-import PixelDecorations from "@/components/PixelDecorations";
-import Footer from "@/components/Footer";
+import PageShell from "@/components/PageShell";
 
 export default function Home() {
   return (
-    <div className="grid-background min-h-screen flex flex-col relative overflow-hidden">
-      <div className="absolute top-4 right-4 z-10">
-        <Hearts lives={4} />
-      </div>
-
-      <PixelDecorations />
-
-      <main className="flex-1 flex flex-col items-center justify-center px-4 py-12 relative z-10">
-        <PixelTitle />
-        <p className="mt-4 text-center text-gray-600 max-w-md text-sm sm:text-base">
-          Game quiz interaktif untuk belajar{" "}
-          <strong>Baca Tulis Al-Quran (BTQ)</strong>
-        </p>
-        <div className="mt-10">
-          <GameButton href="/quiz">Let&apos;s go</GameButton>
+    <PageShell>
+      <div className="flex flex-1 flex-col items-center justify-center px-6 py-16 sm:py-24">
+        <div className="animate-fade-up">
+          <PixelTitle subtitle="Belajar dengan cara menyenangkan" />
         </div>
-      </main>
 
-      <Footer />
-    </div>
+        <p className="animate-fade-up-delay-1 mt-6 max-w-lg text-center text-base leading-relaxed text-emerald-900/60 sm:text-lg">
+          Platform quiz elegan untuk menguasai{" "}
+          <strong className="font-semibold text-emerald-800">
+            Baca Tulis Al-Quran (BTQ)
+          </strong>{" "}
+          — dari huruf hijaiyah hingga kata-kata suci.
+        </p>
+
+        <div className="animate-fade-up-delay-2 mt-10">
+          <GameButton href="/quiz" size="lg">
+            Mulai Quiz
+          </GameButton>
+        </div>
+      </div>
+    </PageShell>
   );
 }

@@ -26,6 +26,7 @@ export default function QuizGame({ mode }: QuizGameProps) {
   const question = questions[currentIndex];
   const isCorrect = selectedIndex === question?.correctIndex;
   const modeLabel = mode === "baca" ? "Membaca" : "Menulis";
+  const progress = ((currentIndex + (answered ? 1 : 0)) / questions.length) * 100;
 
   const handleSelect = useCallback(
     (index: number) => {
@@ -59,22 +60,50 @@ export default function QuizGame({ mode }: QuizGameProps) {
 
   if (finished) {
     const won = lives > 0;
+    const percentage = Math.round((score / questions.length) * 100);
+
     return (
-      <div className="flex flex-col items-center justify-center flex-1 px-4 py-8">
-        <PixelTitle line1={won ? "HEBAT!" : "GAME"} line2={won ? "SELESAI" : "OVER"} />
-        <div className="mt-8 game-panel p-8 text-center max-w-md w-full">
-          <p className="text-xl font-bold mb-2">
-            {won ? "Kamu hebat!" : "Jangan menyerah!"}
+      <div className="flex flex-1 flex-col items-center justify-center px-6 py-12">
+        <div className="glass-card w-full max-w-md p-8 text-center">
+          <div className="result-ring">{won ? "🎉" : "💪"}</div>
+
+          <PixelTitle
+            line1={won ? "Hebat!" : "Terus"}
+            line2={won ? "Selesai" : "Belajar"}
+            size="sm"
+          />
+
+          <p className="mt-4 text-emerald-900/60">
+            {won
+              ? "Kamu telah menyelesaikan quiz dengan baik!"
+              : "Jangan menyerah, coba lagi!"}
           </p>
-          <p className="text-lg mb-1">
-            Skor: <span className="font-bold text-[#ff6b6b]">{score}</span> /{" "}
-            {questions.length}
+
+          <div className="mt-6 flex items-center justify-center gap-6">
+            <div>
+              <p className="text-3xl font-bold text-emerald-700">{score}</p>
+              <p className="text-xs text-emerald-900/45">Benar</p>
+            </div>
+            <div className="h-10 w-px bg-emerald-900/10" />
+            <div>
+              <p className="text-3xl font-bold text-amber-600">{percentage}%</p>
+              <p className="text-xs text-emerald-900/45">Akurasi</p>
+            </div>
+            <div className="h-10 w-px bg-emerald-900/10" />
+            <div>
+              <p className="text-3xl font-bold text-emerald-700">
+                {questions.length}
+              </p>
+              <p className="text-xs text-emerald-900/45">Total</p>
+            </div>
+          </div>
+
+          <p className="mt-4 text-sm text-emerald-900/45">
+            Mode Quiz {modeLabel} Al-Quran
           </p>
-          <p className="text-sm text-gray-600 mb-6">
-            Mode: Quiz {modeLabel} Al-Quran
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <GameButton onClick={() => router.push(`/quiz?mode=${mode}`)}>
+
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
+            <GameButton onClick={() => router.push(`/quiz/${mode}`)}>
               Main Lagi
             </GameButton>
             <GameButton href="/" variant="secondary">
@@ -91,25 +120,33 @@ export default function QuizGame({ mode }: QuizGameProps) {
   const shouldShowExplanation = answered && !isCorrect;
 
   return (
-    <div className="flex flex-col flex-1 px-4 py-6 max-w-2xl mx-auto w-full">
-      <div className="flex items-center justify-between mb-6">
-        <div className="text-sm font-bold">
-          Soal {currentIndex + 1}/{questions.length}
+    <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col px-6 py-6">
+      <div className="mb-6 flex items-center justify-between gap-4">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-wider text-emerald-600/70">
+            Quiz {modeLabel}
+          </p>
+          <p className="mt-0.5 text-sm font-medium text-emerald-900/70">
+            Soal {currentIndex + 1} dari {questions.length}
+          </p>
         </div>
         <Hearts lives={lives} />
       </div>
 
-      <div className="game-panel p-6 sm:p-8 flex-1">
-        <p className="text-sm font-bold text-[#ff6b6b] mb-2 uppercase tracking-wide">
-          Quiz {modeLabel}
-        </p>
-        <h2 className="text-xl font-bold mb-6">{question.prompt}</h2>
+      <div className="progress-bar mb-6">
+        <div className="progress-fill" style={{ width: `${progress}%` }} />
+      </div>
+
+      <div className="game-panel flex-1 p-6 sm:p-8">
+        <h2 className="text-lg font-semibold leading-snug text-emerald-900 sm:text-xl">
+          {question.prompt}
+        </h2>
 
         {question.arabic && (
-          <div className="arabic-display mb-8">{question.arabic}</div>
+          <div className="arabic-display my-8">{question.arabic}</div>
         )}
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {question.options.map((option, index) => {
             let optionClass = "quiz-option";
             if (answered) {
@@ -142,25 +179,27 @@ export default function QuizGame({ mode }: QuizGameProps) {
         </div>
 
         {answered && (
-          <div className="mt-6">
+          <div className="mt-8">
             {isCorrect ? (
-              <p className="text-green-600 font-bold text-center">
-                ✓ Benar! Bagus sekali!
-              </p>
+              <div className="rounded-2xl border border-green-200/60 bg-green-50/80 px-4 py-3 text-center">
+                <p className="font-semibold text-green-700">
+                  ✓ Benar! Bagus sekali!
+                </p>
+              </div>
             ) : (
-              <div className="text-center">
-                <p className="text-red-600 font-bold">✗ Salah!</p>
+              <div className="rounded-2xl border border-red-200/60 bg-red-50/80 px-4 py-3 text-center">
+                <p className="font-semibold text-red-600">✗ Jawaban salah</p>
                 {shouldShowExplanation && question.explanation && (
-                  <p className="text-sm text-gray-600 mt-2">
+                  <p className="mt-1.5 text-sm text-red-600/70">
                     {question.explanation}
                   </p>
                 )}
               </div>
             )}
 
-            <div className="flex justify-center mt-6">
+            <div className="mt-6 flex justify-center">
               <GameButton onClick={handleNext}>
-                {currentIndex >= questions.length - 1 ? "Selesai" : "Lanjut →"}
+                {currentIndex >= questions.length - 1 ? "Lihat Hasil" : "Lanjut →"}
               </GameButton>
             </div>
           </div>
