@@ -20,9 +20,9 @@ const amiri = Amiri({
 });
 
 export const metadata: Metadata = {
-  title: "BTQ Quiz Game - Tanding Baca Tulis Al-Quran",
+  title: "BTQ Quiz Game - Baca Tulis Al-Quran",
   description:
-    "Kuis Baca Tulis Al-Quran (BTQ) format pertandingan dua tim: Huruf Hijaiyah, Tajwid, dan Tahsin",
+    "Kuis Baca Tulis Al-Quran (BTQ) : Huruf Hijaiyah, Tajwid, dan Tahsin",
 };
 
 export default function RootLayout({
