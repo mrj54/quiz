@@ -21,8 +21,8 @@ export default function Home() {
 
         <div className="animate-fade-up-delay-2 mt-8 flex flex-wrap justify-center gap-3">
           <span className="feature-pill">Kelas A · B · C · D</span>
-          <span className="feature-pill">Tim A vs Tim B</span>
-          <span className="feature-pill">Anggota bergiliran</span>
+          <span className="feature-pill">Layar terbagi dua</span>
+          <span className="feature-pill">Leaderboard kelas</span>
         </div>
 
         <div className="animate-fade-up-delay-3 mt-10">

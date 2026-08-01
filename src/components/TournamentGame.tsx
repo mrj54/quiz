@@ -6,7 +6,7 @@ import TeamSetup from "@/components/tournament/TeamSetup";
 import ModeSelect from "@/components/tournament/ModeSelect";
 import MatchPlay from "@/components/tournament/MatchPlay";
 import MatchResult from "@/components/tournament/MatchResult";
-import { QuizMode } from "@/types/quiz";
+import { QuizMode, TeamPlayResult } from "@/types/quiz";
 
 type Phase = "kelas" | "teams" | "mode" | "play" | "result";
 
@@ -16,8 +16,8 @@ export default function TournamentGame() {
   const [teamAMembers, setTeamAMembers] = useState<string[]>([]);
   const [teamBMembers, setTeamBMembers] = useState<string[]>([]);
   const [mode, setMode] = useState<QuizMode>("hijaiyah");
-  const [scoreA, setScoreA] = useState(0);
-  const [scoreB, setScoreB] = useState(0);
+  const [resultA, setResultA] = useState<TeamPlayResult | null>(null);
+  const [resultB, setResultB] = useState<TeamPlayResult | null>(null);
   const [matchId, setMatchId] = useState(0);
 
   const handleKelas = (k: string) => {
@@ -37,15 +37,15 @@ export default function TournamentGame() {
     setPhase("play");
   };
 
-  const handleFinish = (a: number, b: number) => {
-    setScoreA(a);
-    setScoreB(b);
+  const handleFinish = (a: TeamPlayResult, b: TeamPlayResult) => {
+    setResultA(a);
+    setResultB(b);
     setPhase("result");
   };
 
   const handleReplay = () => {
-    setScoreA(0);
-    setScoreB(0);
+    setResultA(null);
+    setResultB(null);
     setPhase("mode");
   };
 
@@ -67,14 +67,13 @@ export default function TournamentGame() {
         />
       );
     case "result":
+      if (!resultA || !resultB) return null;
       return (
         <MatchResult
           kelas={kelas}
           mode={mode}
-          teamAMembers={teamAMembers}
-          teamBMembers={teamBMembers}
-          scoreA={scoreA}
-          scoreB={scoreB}
+          resultA={resultA}
+          resultB={resultB}
           onReplay={handleReplay}
         />
       );

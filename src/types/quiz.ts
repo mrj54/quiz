@@ -16,6 +16,25 @@ export interface Team {
   score: number;
 }
 
+export interface AnswerRecord {
+  questionNumber: number; // 1-indexed position in the team's sequence
+  member: string; // member who answered (rotation order)
+  correct: boolean;
+}
+
+export interface TeamPlayResult {
+  members: string[];
+  score: number;
+  records: AnswerRecord[];
+}
+
+export interface LeaderboardEntry {
+  member: string;
+  team: "A" | "B";
+  correct: number;
+  total: number;
+}
+
 export interface ModeInfo {
   id: QuizMode;
   label: string;

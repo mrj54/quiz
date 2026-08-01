@@ -84,6 +84,21 @@ function shuffle<T>(arr: T[]): T[] {
   return copy;
 }
 
+function shuffleOptions(q: Question): Question {
+  const correctValue = q.options[q.correctIndex];
+  const options = shuffle(q.options);
+  return { ...q, options, correctIndex: options.indexOf(correctValue) };
+}
+
 export function getQuestions(mode: QuizMode): Question[] {
   return shuffle(BANKS[mode]).slice(0, QUESTIONS_PER_TEAM);
+}
+
+// Each call returns an independently shuffled question order AND shuffled
+// answer positions, so two teams playing the same mode see different layouts
+// (anti-cheat for split-screen simultaneous play).
+export function getTeamQuestions(mode: QuizMode): Question[] {
+  return shuffle(BANKS[mode])
+    .slice(0, QUESTIONS_PER_TEAM)
+    .map(shuffleOptions);
 }
